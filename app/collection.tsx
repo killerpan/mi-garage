@@ -1,8 +1,9 @@
 import { useCallback, useState } from 'react';
 import { Alert, FlatList, StyleSheet, Text, TextInput, View } from 'react-native';
 import { useFocusEffect, useRouter } from 'expo-router';
-import { CarRow } from '../components/CarRow';
-import { Btn, C } from '../components/ui';
+import { CarArt } from '../components/art';
+import { CarCard } from '../components/CarCard';
+import { Btn, C, F } from '../components/ui';
 import { changeQuantity, deleteCar, searchCars, type Car } from '../lib/db';
 import { clearDraft } from '../lib/draft';
 
@@ -42,7 +43,7 @@ export default function Collection() {
           value={q}
           onChangeText={setQ}
           placeholder="Buscar por nombre, serie, color, año o código"
-          placeholderTextColor="#9AA0AA"
+          placeholderTextColor="#6F7894"
           style={s.search}
           clearButtonMode="while-editing"
           autoCorrect={false}
@@ -55,11 +56,14 @@ export default function Collection() {
       <FlatList
         data={cars}
         keyExtractor={(c) => String(c.id)}
+        numColumns={2}
+        columnWrapperStyle={s.columns}
         contentContainerStyle={s.list}
-        ItemSeparatorComponent={() => <View style={{ height: 8 }} />}
+        keyboardShouldPersistTaps="handled"
         renderItem={({ item }) => (
-          <CarRow
+          <CarCard
             car={item}
+            style={s.item}
             onInc={async () => {
               await changeQuantity(item.id, 1);
               load();
@@ -74,6 +78,9 @@ export default function Collection() {
         )}
         ListEmptyComponent={
           <View style={s.empty}>
+            <View style={{ alignItems: 'center' }}>
+              <CarArt width={200} color={C.track} />
+            </View>
             <Text style={s.emptyText}>
               {q ? 'Ningún auto coincide con esa búsqueda.' : 'Tu garage está vacío. Escanea o fotografía tu primer Hot Wheels.'}
             </Text>
@@ -94,19 +101,20 @@ export default function Collection() {
 }
 
 const s = StyleSheet.create({
-  searchWrap: { padding: 16, paddingBottom: 8, gap: 6 },
+  searchWrap: { paddingHorizontal: 16, paddingTop: 12, paddingBottom: 12, gap: 8, backgroundColor: C.navy },
   search: {
+    fontFamily: F.body,
     backgroundColor: C.card,
-    borderRadius: 10,
-    borderWidth: 1,
-    borderColor: C.border,
+    borderRadius: 12,
     paddingHorizontal: 14,
-    paddingVertical: 12,
+    paddingVertical: 13,
     fontSize: 16,
     color: C.text,
   },
-  count: { fontSize: 12, color: C.muted },
-  list: { padding: 16, paddingTop: 8 },
-  empty: { gap: 16, paddingTop: 40 },
-  emptyText: { fontSize: 16, color: C.muted, textAlign: 'center' },
+  count: { fontFamily: F.body, fontSize: 13, color: C.onBgMuted },
+  list: { padding: 16, paddingBottom: 40, gap: 12 },
+  columns: { justifyContent: 'space-between' },
+  item: { width: '48.2%' },
+  empty: { gap: 20, paddingTop: 48 },
+  emptyText: { fontFamily: F.bold, fontSize: 18, lineHeight: 25, color: C.onBg, textAlign: 'center' },
 });
