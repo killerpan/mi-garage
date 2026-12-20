@@ -3,46 +3,17 @@
 App para registrar tu colección de Hot Wheels y saber en la tienda si un auto ya lo tienes.
 React Native + Expo, base de datos local en el teléfono (SQLite) e identificación por foto con Claude.
 
-## 1. Crear el proyecto
+## 1. Instalar
 
-Requisitos: Node 20 o superior y la app **Expo Go** instalada en tu teléfono.
-
-```bash
-npx create-expo-app@latest mi-garage
-cd mi-garage
-npm run reset-project        # deja la carpeta app/ limpia
-```
-
-Copia las carpetas `app/`, `components/` y `lib/` de este zip dentro del proyecto (reemplaza `app/`),
-junto con `eas.json` y `.env.example`.
-
-## 2. Instalar dependencias
+Requisitos: Node 20 o superior y la app **Expo Go** (compatible con SDK 58) en tu teléfono.
 
 ```bash
-npx expo install expo-camera expo-image-picker expo-image-manipulator expo-sqlite
+npm install
 ```
 
-`npx expo install` elige las versiones compatibles con tu SDK de Expo.
+Los permisos de cámara y fotos ya están configurados en `app.json`.
 
-## 3. Permisos (app.json)
-
-Dentro de `"expo"` en `app.json`, agrega a `"plugins"`:
-
-```json
-[
-  "expo-router",
-  "expo-sqlite",
-  ["expo-camera", { "cameraPermission": "Mi Garage usa la cámara para escanear tus Hot Wheels." }],
-  ["expo-image-picker", {
-    "cameraPermission": "Mi Garage usa la cámara para fotografiar tus autos.",
-    "photosPermission": "Mi Garage usa tus fotos para identificar autos."
-  }]
-]
-```
-
-Si ya tienes una lista de plugins, solo suma los que falten.
-
-## 4. API key
+## 2. API key
 
 ```bash
 cp .env.example .env
@@ -54,15 +25,15 @@ Pon tu key de console.anthropic.com en `.env`. Cada vez que cambies `.env`, rein
 > pero **no la publiques en las tiendas así**. Para eso, mueve la llamada a un backend
 > (por ejemplo una Lambda) y que la app llame a tu backend.
 
-## 5. Probar en tu teléfono
+## 3. Probar en tu teléfono
 
 ```bash
-npx expo start
+npm start
 ```
 
 Escanea el QR con Expo Go (Android) o con la cámara (iPhone). Teléfono y computador en la misma red WiFi.
 
-## 6. Instalarla de forma permanente
+## 4. Instalarla de forma permanente
 
 **Android (APK):**
 
@@ -91,7 +62,7 @@ app/
   result.tsx      "¿lo tengo?" con veredicto grande
   add.tsx         formulario para agregar (se autocompleta con la foto)
   collection.tsx  lista con búsqueda y cantidades
-components/       botones, colores y fila de auto
+components/       botones y colores (ui), ilustraciones (art), blíster de auto (CarCard) e insignia TH
 lib/
   db.ts           SQLite: tabla cars y consultas
   identify.ts     llamada a Claude con la foto

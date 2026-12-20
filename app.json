@@ -1,0 +1,32 @@
+{
+  "expo": {
+    "name": "Mi Garage",
+    "slug": "mi-garage",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "scheme": "migarage",
+    "userInterfaceStyle": "light",
+    "platforms": [
+      "ios",
+      "android"
+    ],
+    "plugins": [
+      "expo-router",
+      "expo-sqlite",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Mi Garage usa la cámara para escanear tus Hot Wheels."
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "cameraPermission": "Mi Garage usa la cámara para fotografiar tus autos.",
+          "photosPermission": "Mi Garage usa tus fotos para identificar autos."
+        }
+      ],
+      "expo-font"
+    ]
+  }
+}

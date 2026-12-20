@@ -12,7 +12,8 @@ import {
   View,
 } from 'react-native';
 import { useRouter } from 'expo-router';
-import { Btn, C, errorMessage } from '../components/ui';
+import { Icon } from '../components/art';
+import { Btn, BusyOverlay, C, errorMessage, F } from '../components/ui';
 import { addCar, type TreasureHunt } from '../lib/db';
 import { clearDraft, getDraft } from '../lib/draft';
 import { identifyCar } from '../lib/identify';
@@ -93,10 +94,12 @@ export default function Add() {
           {photo ? (
             <Image source={{ uri: photo }} style={s.photo} />
           ) : (
-            <Text style={s.photoHint}>Toca para sacar una foto. Si el formulario está vacío, se completa solo.</Text>
+            <>
+              <Icon name="camera" size={40} color={C.red} />
+              <Text style={s.photoHint}>Toca para sacar una foto. Si el formulario está vacío, se completa solo.</Text>
+            </>
           )}
         </Pressable>
-        {busy && <Text style={s.busy}>Identificando el auto…</Text>}
 
         <Field label="Nombre del modelo" value={name} onChangeText={setName} placeholder="Ej. '67 Camaro" />
         <Field label="Serie" value={series} onChangeText={setSeries} placeholder="Ej. HW Art Cars 3/10" />
@@ -133,6 +136,7 @@ export default function Add() {
 
         <Btn title="Guardar en mi colección" onPress={save} loading={saving} style={{ marginTop: 12 }} />
       </ScrollView>
+      {busy && <BusyOverlay text="Identificando el auto…" />}
     </KeyboardAvoidingView>
   );
 }
@@ -143,50 +147,49 @@ function Field({ label, style, ...props }: FieldProps) {
   return (
     <View style={[{ gap: 4 }, style]}>
       <Text style={s.label}>{label}</Text>
-      <TextInput style={s.input} placeholderTextColor="#9AA0AA" {...props} />
+      <TextInput style={s.input} placeholderTextColor="#6F7894" {...props} />
     </View>
   );
 }
 
 const s = StyleSheet.create({
-  container: { padding: 20, gap: 12 },
+  container: { padding: 20, gap: 14, paddingBottom: 40 },
   photoBox: {
-    height: 180,
-    borderRadius: 12,
-    borderWidth: 2,
-    borderStyle: 'dashed',
-    borderColor: C.border,
-    backgroundColor: C.card,
+    height: 190,
+    borderRadius: 20,
+    borderWidth: 5,
+    borderColor: C.card,
+    backgroundColor: C.bubble,
     alignItems: 'center',
     justifyContent: 'center',
+    gap: 8,
     overflow: 'hidden',
   },
   photo: { width: '100%', height: '100%' },
-  photoHint: { color: C.muted, fontSize: 15, textAlign: 'center', paddingHorizontal: 24 },
-  busy: { color: C.navy, fontWeight: '700' },
-  row: { flexDirection: 'row', gap: 10 },
-  label: { fontSize: 13, fontWeight: '700', color: C.muted },
+  photoHint: { fontFamily: F.body, color: C.text, fontSize: 15, textAlign: 'center', paddingHorizontal: 24 },
+  row: { flexDirection: 'row', gap: 12 },
+  label: { fontFamily: F.bold, fontSize: 14, color: C.onBg },
   input: {
+    fontFamily: F.body,
     backgroundColor: C.card,
-    borderWidth: 1,
-    borderColor: C.border,
-    borderRadius: 10,
-    paddingHorizontal: 12,
-    paddingVertical: 12,
+    borderRadius: 12,
+    paddingHorizontal: 14,
+    paddingVertical: 13,
     fontSize: 16,
     color: C.text,
   },
   segment: { flexDirection: 'row', gap: 8 },
   segBtn: {
     flex: 1,
-    paddingVertical: 12,
-    borderRadius: 10,
+    minHeight: 48,
+    paddingHorizontal: 4,
+    borderRadius: 12,
     borderWidth: 2,
-    borderColor: C.border,
-    backgroundColor: C.card,
+    borderColor: '#6F8BDB',
     alignItems: 'center',
+    justifyContent: 'center',
   },
-  segActive: { borderColor: C.navy, backgroundColor: C.navy },
-  segText: { fontWeight: '700', color: C.text, fontSize: 13 },
-  segTextActive: { color: '#fff' },
+  segActive: { borderColor: C.flame, backgroundColor: C.flame },
+  segText: { fontFamily: F.bold, color: C.onBg, fontSize: 14, textAlign: 'center' },
+  segTextActive: { color: C.navy },
 });
